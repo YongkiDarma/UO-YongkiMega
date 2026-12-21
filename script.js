@@ -5,6 +5,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const guestParam = (params.get("to") || "").trim();
   const guestNameEl = document.getElementById("guestName");
   const senderNameEl = document.getElementById("senderName");
+  const rsvpForm = document.getElementById("rsvpForm");
+
+  let resolvedGuestName = guestParam;
+
+  function applyGuestInputLock(name) {
+    if (!senderNameEl) return;
+    const cleanName = String(name || "").trim();
+    if (kodeParam && cleanName) {
+      resolvedGuestName = cleanName;
+      senderNameEl.value = cleanName;
+      senderNameEl.classList.add("is-hidden-by-code");
+      senderNameEl.required = false;
+
+      let badge = document.getElementById("guestLockedInfo");
+      if (!badge && rsvpForm) {
+        badge = document.createElement("p");
+        badge.id = "guestLockedInfo";
+        badge.className = "guest-code-badge";
+        rsvpForm.insertBefore(badge, senderNameEl);
+      }
+      if (badge) badge.textContent = `Mengirim sebagai: ${cleanName}`;
+    } else {
+      senderNameEl.classList.remove("is-hidden-by-code");
+      senderNameEl.required = true;
+      const badge = document.getElementById("guestLockedInfo");
+      if (badge) badge.remove();
+    }
+  }
 
   if (guestParam) {
     if (guestNameEl) guestNameEl.textContent = guestParam;
@@ -326,7 +354,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. RSVP & Ucapan (Hanya dari Spreadsheet + Validasi ?kode=)
   const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzrQcDb_x8vTT5dxU_j3NeCrYE0RywsSiG70DbhWCByNyI-9UhogRvE0PrjrVjHNfb06w/exec";
-  const rsvpForm = document.getElementById("rsvpForm");
   const wishesList = document.getElementById("wishesList");
   const formStatus = document.getElementById("formStatus");
   const localSummary = { hadir: 0, ragu: 0, tidakHadir: 0, totalRespon: 0 };
@@ -386,7 +413,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (result.status === "ok" && result.tamu?.nama) {
         if (guestNameEl) guestNameEl.textContent = result.tamu.nama;
-        if (senderNameEl && !senderNameEl.value) senderNameEl.value = result.tamu.nama;
+        applyGuestInputLock(result.tamu.nama);
+      } else if (kodeParam) {
+        applyGuestInputLock("");
       }
 
       if (result.status === "ok" && result.summary) {
@@ -418,7 +447,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (rsvpForm) {
     rsvpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("senderName")?.value.trim() || "";
+      const name = (
+        kodeParam && resolvedGuestName
+          ? resolvedGuestName
+          : document.getElementById("senderName")?.value.trim()
+      ) || "";
       const attendance = document.getElementById("attendance")?.value || "";
       const message = document.getElementById("wishMessage")?.value.trim() || "";
       if (!name || !attendance || !message) return;
@@ -451,6 +484,9 @@ document.addEventListener("DOMContentLoaded", () => {
         formStatus.textContent = "Suksma! Ucapan & rekap hadir diperbarui di layar.";
       }
       rsvpForm.reset();
+      if (kodeParam && resolvedGuestName && senderNameEl) {
+        senderNameEl.value = resolvedGuestName;
+      }
     });
   }
 

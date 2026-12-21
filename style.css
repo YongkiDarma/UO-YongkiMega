@@ -871,6 +871,17 @@ body.locked {
   background: var(--surface);
 }
 
+.rsvp-form input.is-hidden-by-code {
+  display: none;
+}
+
+.guest-code-badge {
+  font-size: 0.85rem;
+  color: #f7e4b5;
+  text-align: left;
+  margin-bottom: 0.1rem;
+}
+
 .form-status {
   font-size: 0.85rem;
   color: var(--gold-dark);
