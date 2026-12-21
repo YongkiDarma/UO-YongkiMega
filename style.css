@@ -73,7 +73,7 @@ body.locked {
   }
 }
 
-/* ==================== SPLIT LAYOUT (DESKTOP DUA KOLOM, HP KANAN SAJA) ==================== */
+/* ==================== SPLIT LAYOUT ==================== */
 .split-wrapper {
   min-height: 100vh;
   width: 100%;
@@ -122,9 +122,7 @@ body.locked {
   .left-showcase-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg,
-        rgba(28, 18, 30, 0.35) 0%,
-        rgba(28, 18, 30, 0.65) 100%);
+    background: linear-gradient(180deg, rgba(28, 18, 30, 0.35) 0%, rgba(28, 18, 30, 0.65) 100%);
   }
 
   .left-showcase-content {
@@ -178,7 +176,7 @@ body.locked {
   }
 }
 
-/* ==================== VIDEO BACKGROUND TETAP (PANEL KANAN) ==================== */
+/* ==================== VIDEO BACKGROUND TETAP ==================== */
 .panel-video-bg {
   position: fixed;
   top: 0;
@@ -212,7 +210,7 @@ body.locked {
   opacity: 0.78;
 }
 
-/* ==================== PRELOADER, VIDEO MOTION & OVERLAY TEKS ==================== */
+/* ==================== PRELOADER & OVERLAY ==================== */
 .preloader {
   position: relative;
   width: 100%;
@@ -253,9 +251,7 @@ body.locked {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(circle at center,
-      rgba(35, 12, 38, 0.22) 0%,
-      rgba(20, 8, 22, 0.54) 100%);
+  background: radial-gradient(circle at center, rgba(35, 12, 38, 0.22) 0%, rgba(20, 8, 22, 0.54) 100%);
 }
 
 .hero-overlay-text {
@@ -340,12 +336,6 @@ body.locked {
   font-size: 0.85rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
   animation: mouseBounce 1.8s infinite ease-in-out;
-  transition: border-color 0.25s ease, color 0.25s ease;
-}
-
-.scroll-mouse:hover {
-  border-color: #f7e4b5;
-  color: #f7e4b5;
 }
 
 @keyframes mouseBounce {
@@ -444,7 +434,6 @@ body.locked {
   margin: 0 auto;
 }
 
-/* ==================== GANJIL (1, 3, 5, 7): SOLID / TIDAK TRANSPARAN ==================== */
 .right-panel .sec-bg-verse {
   padding: 2rem 0.9rem 3.5rem;
   background-color: #3a1d17;
@@ -455,18 +444,13 @@ body.locked {
 }
 
 .right-panel .sec-bg-event {
-  background:
-    linear-gradient(90deg, rgba(78, 51, 76, 0.14) 0%, transparent 18%, transparent 82%, rgba(78, 51, 76, 0.14) 100%),
-    #f2eadc;
+  background: linear-gradient(90deg, rgba(78, 51, 76, 0.14) 0%, transparent 18%, transparent 82%, rgba(78, 51, 76, 0.14) 100%), #f2eadc;
   color: var(--text-dark);
 }
 
-/* ==================== SECTION 5: TANDA KASIH / AMPLOP DIGITAL (GOLDEN RATIO) ==================== */
 .right-panel .sec-bg-gift {
   padding: 4.25rem 1.25rem 4.75rem;
-  background:
-    radial-gradient(circle at 50% 15%, rgba(229, 193, 108, 0.16), transparent 60%),
-    linear-gradient(180deg, #5a4437 0%, #48352a 100%);
+  background: radial-gradient(circle at 50% 15%, rgba(229, 193, 108, 0.16), transparent 60%), linear-gradient(180deg, #5a4437 0%, #48352a 100%);
   color: #fff8ee;
 }
 
@@ -485,10 +469,8 @@ body.locked {
   font-size: 2.48rem;
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: 0.02em;
   color: #ffffff;
   margin: 0 auto 1rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
 }
 
 .right-panel .sec-bg-gift .divider-bali {
@@ -497,7 +479,6 @@ body.locked {
 }
 
 .right-panel .sec-bg-gift>.container>.lead-text {
-  font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 300;
   line-height: 1.618;
@@ -553,19 +534,15 @@ body.locked {
   width: 100%;
   padding: 0.58rem 0.9rem;
   font-size: 0.8rem;
-  line-height: 1.3;
 }
 
 .right-panel .sec-bg-footer {
   padding: 3.5rem 1.1rem 5.5rem;
-  background:
-    linear-gradient(90deg, rgba(78, 51, 76, 0.24) 0%, transparent 16%, transparent 84%, rgba(78, 51, 76, 0.24) 100%),
-    #ede2d0;
+  background: linear-gradient(90deg, rgba(78, 51, 76, 0.24) 0%, transparent 16%, transparent 84%, rgba(78, 51, 76, 0.24) 100%), #ede2d0;
   border-top: 1px solid var(--border-ornament);
   text-align: center;
 }
 
-/* ==================== GENAP (2, 4, 6): TRANSPARAN / VIDEO TERLIHAT ==================== */
 .right-panel .section.is-even>.container>.section-tag,
 .right-panel .section.is-even>.container>h2,
 .right-panel .section.is-even>.container>.lead-text,
@@ -602,23 +579,6 @@ body.locked {
   color: #fff8ee;
 }
 
-.right-panel .sec-bg-couple-arch .arch-unified-card,
-.right-panel .sec-bg-event .event-card,
-.right-panel .sec-bg-gift .gift-card {
-  background: rgba(255, 253, 249, 0.96);
-  color: var(--text-dark);
-}
-
-.right-panel .sec-bg-couple-arch .arch-unified-card h2,
-.right-panel .sec-bg-event .event-card h2,
-.right-panel .sec-bg-gift .gift-card h2,
-.right-panel .sec-bg-couple-arch .arch-unified-card .section-tag,
-.right-panel .sec-bg-event .event-card .section-tag,
-.right-panel .sec-bg-gift .gift-card .section-tag {
-  color: var(--gold-dark);
-  text-shadow: none;
-}
-
 .om-swastiastu {
   font-family: var(--font-serif);
   font-size: 1.9rem;
@@ -647,12 +607,9 @@ body.locked {
   color: var(--text-muted);
 }
 
-/* ==================== REPLAYABLE IN / OUT SECTION ANIMATIONS ==================== */
+/* ==================== REPLAYABLE SECTION ANIMATIONS ==================== */
 .replay-section .container {
-  transition:
-    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.72s ease;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.72s ease;
 }
 
 .replay-section:not(.in-focus) .container {
@@ -676,12 +633,11 @@ body.locked {
 .replay-section .reveal {
   opacity: 0;
   transform: translateY(22px) scale(0.99);
-  transition:
-    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.replay-section.in-focus .reveal {
+.replay-section.in-focus .reveal,
+.replay-section .reveal.visible {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
@@ -689,58 +645,6 @@ body.locked {
 .replay-section.is-exiting .reveal {
   opacity: 0.25;
   transform: translateY(-18px) scale(0.985);
-}
-
-.replay-section.in-focus .arch-person:nth-of-type(1) {
-  transition-delay: 0.08s;
-}
-
-.replay-section.in-focus .arch-ampersand {
-  transition-delay: 0.16s;
-}
-
-.replay-section.in-focus .arch-person:nth-of-type(2) {
-  transition-delay: 0.24s;
-}
-
-.replay-section.in-focus .gift-card:nth-child(1) {
-  transition-delay: 0.08s;
-}
-
-.replay-section.in-focus .gift-card:nth-child(2) {
-  transition-delay: 0.18s;
-}
-
-.replay-section.in-focus .time-box {
-  animation: pulseBoxIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.replay-section.in-focus .time-box:nth-child(1) {
-  animation-delay: 0.06s;
-}
-
-.replay-section.in-focus .time-box:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-.replay-section.in-focus .time-box:nth-child(3) {
-  animation-delay: 0.18s;
-}
-
-.replay-section.in-focus .time-box:nth-child(4) {
-  animation-delay: 0.24s;
-}
-
-@keyframes pulseBoxIn {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.92);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 .replay-section.in-focus .meru-crest-svg {
@@ -763,7 +667,6 @@ body.locked {
 
   .replay-section .container,
   .replay-section .reveal,
-  .replay-section .time-box,
   .replay-section .meru-crest-svg,
   .left-showcase-bg {
     animation: none !important;
@@ -774,15 +677,7 @@ body.locked {
   }
 }
 
-/* ==================== EVENT & COUNTDOWN ==================== */
-.event-card {
-  background: var(--surface);
-  padding: 2.5rem 1.5rem;
-  border-radius: 20px;
-  border: 1.5px solid var(--border-ornament);
-  box-shadow: 0 12px 30px rgba(44, 36, 27, 0.05);
-}
-
+/* ==================== RANGKAIAN ACARA ==================== */
 .section-tag {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -790,7 +685,6 @@ body.locked {
   color: var(--gold-dark);
 }
 
-.event-card h2,
 .rsvp-section h2 {
   font-family: var(--font-serif);
   font-size: 2.1rem;
@@ -814,50 +708,104 @@ body.locked {
   background: var(--border-ornament);
 }
 
-.event-date {
-  font-weight: 600;
-  font-size: 1.1rem;
+.acara-grid {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.15rem;
 }
 
-.event-time {
+.acara-card {
+  background: rgba(255, 252, 247, 0.96);
+  border: 1.5px solid var(--border-ornament);
+  border-radius: 20px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(44, 36, 27, 0.08);
+}
+
+.acara-card h3 {
+  font-family: var(--font-serif);
+  margin: 0 0 0.45rem;
+  font-size: 1.55rem;
   color: var(--gold-dark);
-  margin-bottom: 0.75rem;
 }
 
-.event-place {
+.acara-date {
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin: 0.2rem 0;
+}
+
+.acara-time {
+  color: var(--gold-dark);
   font-size: 0.92rem;
-  color: var(--text-muted);
+  margin: 0.2rem 0;
 }
 
-.countdown {
+.acara-place,
+.acara-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.2rem 0;
+}
+
+.acara-countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.65rem;
-  max-width: 380px;
-  margin: 1.5rem auto 0.5rem;
+  gap: 0.5rem;
+  margin: 1rem 0 0.75rem;
 }
 
-.time-box {
+.acara-countdown>div {
   background: var(--bg-ivory);
   border: 1px solid var(--border-ornament);
   border-radius: 12px;
-  padding: 0.65rem 0.25rem;
+  padding: 0.6rem 0.35rem;
 }
 
-.time-box span {
+.acara-countdown strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-size: 1.35rem;
   color: var(--gold-dark);
+  line-height: 1.15;
 }
 
-.time-box small {
+.acara-countdown span {
   font-size: 0.72rem;
   color: var(--text-muted);
 }
 
-/* ==================== RSVP & UCAPAN ==================== */
+.acara-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
+.btn-acara {
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--gold-dark);
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-acara.primary {
+  background: var(--gold);
+  color: #fff;
+}
+
+.btn-acara.primary:hover {
+  background: var(--gold-dark);
+}
+
+/* ==================== RSVP ==================== */
 .rsvp-form {
   display: grid;
   gap: 0.85rem;
@@ -947,7 +895,7 @@ body.locked {
   color: var(--text-muted);
 }
 
-/* ==================== AMPLOP DIGITAL & LOGO BCA ==================== */
+/* ==================== AMPLOP DIGITAL ==================== */
 .gift-grid {
   display: grid;
   gap: 1.15rem;
@@ -1016,7 +964,7 @@ body.locked {
   font-size: 0.82rem;
 }
 
-/* ==================== GALERI OUR MOMENTS ==================== */
+/* ==================== GALERI OUR MOMENTS (VIEWER 10 FOTO ALA REFERENSI) ==================== */
 .sec-bg-gallery .section-tag {
   color: #f3d68a;
 }
@@ -1033,17 +981,22 @@ body.locked {
 .moments-viewer {
   max-width: 410px;
   margin: 1.25rem auto 0;
+  padding: 0.65rem;
+  border-radius: 18px;
+  background: rgba(246, 234, 210, 0.94);
+  border: 1.5px solid rgba(199, 162, 82, 0.75);
+  box-shadow: 0 14px 32px rgba(15, 9, 5, 0.36);
 }
 
 .moments-main-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1.5px solid rgba(243, 214, 138, 0.55);
+  border: 1px solid rgba(180, 138, 62, 0.45);
   background-color: #2c2019;
-  box-shadow: 0 14px 32px rgba(15, 9, 5, 0.42);
+  touch-action: pan-y;
 }
 
 .moments-main-stage img {
@@ -1054,41 +1007,37 @@ body.locked {
   display: block;
   cursor: pointer;
   opacity: 1;
-  transform: scale(1);
-  transition: opacity 0.45s ease, transform 0.65s ease;
+  transition: opacity 0.28s ease;
 }
 
 .moments-main-stage img.is-fading {
-  opacity: 0;
-  transform: scale(1.03);
+  opacity: 0.35;
 }
 
 .moments-expand-btn,
 .moments-toggle-strip-btn {
   position: absolute;
-  left: 12px;
+  left: 10px;
   z-index: 3;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(34, 23, 16, 0.58);
-  backdrop-filter: blur(4px);
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(34, 23, 16, 0.62);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .moments-expand-btn {
-  top: 12px;
+  top: 10px;
 }
 
 .moments-toggle-strip-btn {
-  bottom: 12px;
+  bottom: 10px;
 }
 
 .moments-expand-btn:hover,
@@ -1098,16 +1047,15 @@ body.locked {
 
 .moments-counter {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 3;
-  padding: 0.25rem 0.65rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
-  background: rgba(34, 23, 16, 0.58);
-  backdrop-filter: blur(4px);
+  background: rgba(34, 23, 16, 0.62);
   color: #f7e4b5;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
 }
 
 .moments-arrow {
@@ -1115,19 +1063,17 @@ body.locked {
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(34, 23, 16, 0.5);
-  backdrop-filter: blur(4px);
+  background: rgba(34, 23, 16, 0.48);
   color: #ffffff;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease;
 }
 
 .moments-arrow:hover {
@@ -1144,20 +1090,18 @@ body.locked {
 
 .moments-thumbs-strip {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.7rem;
-  padding: 0.2rem 0;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.15rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   cursor: grab;
   user-select: none;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  -ms-overflow-style: none;
-  max-height: 82px;
+  max-height: 76px;
   opacity: 1;
-  transform: translateY(0);
-  transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.35s ease, margin-top 0.35s ease;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease;
 }
 
 .moments-thumbs-strip::-webkit-scrollbar {
@@ -1173,22 +1117,21 @@ body.locked {
   max-height: 0;
   margin-top: 0;
   opacity: 0;
-  transform: translateY(-8px);
   pointer-events: none;
 }
 
 .moment-thumb {
-  flex: 0 0 68px;
-  width: 68px;
-  height: 68px;
-  border-radius: 10px;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
   overflow: hidden;
   border: 2px solid transparent;
   background: #2c2019;
   padding: 0;
   cursor: pointer;
-  opacity: 0.62;
-  transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
 .moment-thumb img {
@@ -1201,15 +1144,15 @@ body.locked {
 }
 
 .moment-thumb:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .moment-thumb.active {
   opacity: 1;
-  border-color: #f3d68a;
-  transform: translateY(-2px);
+  border-color: var(--gold-dark);
 }
 
+/* ==================== LIGHTBOX ==================== */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1265,7 +1208,6 @@ body.locked {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease;
 }
 
 .lb-close:hover,
@@ -1321,11 +1263,7 @@ body.locked {
 .cover-bg-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,
-      rgba(28, 20, 14, 0.08) 0%,
-      rgba(46, 33, 19, 0.28) 46%,
-      rgba(92, 65, 28, 0.78) 76%,
-      rgba(58, 39, 15, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(28, 20, 14, 0.08) 0%, rgba(46, 33, 19, 0.28) 46%, rgba(92, 65, 28, 0.78) 76%, rgba(58, 39, 15, 0.94) 100%);
 }
 
 .cover-overlay-content {
@@ -1408,26 +1346,12 @@ body.locked {
   background: rgba(54, 36, 15, 0.62);
   backdrop-filter: blur(6px);
   color: #ffffff;
-  font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(24, 15, 6, 0.4);
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.cover-open-btn:hover {
-  background: rgba(180, 138, 62, 0.92);
-  border-color: #f7e4b5;
-  transform: translateY(-2px);
-}
-
-.cover-btn-icon {
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
-/* ==================== SLIDESHOW SALAM PEMBUKA ==================== */
+/* ==================== SLIDESHOW PEMBUKA ==================== */
 .intro-slideshow {
   position: relative;
   width: 100%;
@@ -1438,7 +1362,6 @@ body.locked {
   overflow: hidden;
   border: 1.5px solid var(--border-ornament);
   background-color: var(--bg-cream);
-  box-shadow: 0 12px 28px rgba(44, 36, 27, 0.12);
 }
 
 .intro-slides-track {
@@ -1478,7 +1401,6 @@ body.locked {
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(28, 18, 30, 0.38);
-  backdrop-filter: blur(4px);
 }
 
 .intro-dot {
@@ -1488,8 +1410,6 @@ body.locked {
   border: none;
   background: rgba(255, 255, 255, 0.45);
   cursor: pointer;
-  padding: 0;
-  transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .intro-dot.active {
@@ -1498,17 +1418,12 @@ body.locked {
   background: #f5dfb3;
 }
 
-/* ==================== SECTION BAIT RGWEDA & MONOGRAM ==================== */
+/* ==================== RGWEDA & MEMPELAI ==================== */
 .sec-bg-verse>.container {
   background: rgba(250, 246, 239, 0.94);
   border: 1px solid rgba(180, 138, 62, 0.35);
   border-radius: 22px;
   padding: 1.35rem 1rem 1.85rem;
-  box-shadow:
-    0 18px 40px rgba(24, 12, 8, 0.42),
-    0 0 0 1px rgba(243, 214, 138, 0.25),
-    inset 18px 0 26px -18px rgba(44, 24, 14, 0.26),
-    inset -18px 0 26px -18px rgba(44, 24, 14, 0.26);
 }
 
 .couple-monogram {
@@ -1580,24 +1495,16 @@ body.locked {
   font-style: normal;
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   color: #4f323c;
 }
 
-/* ==================== SECTION GABUNGAN: OM SWASTIASTU + MEMPELAI ==================== */
 .arch-unified-card {
   max-width: 410px;
   margin: 0 auto;
   padding: 2.5rem 1.35rem 2.75rem;
-  background:
-    radial-gradient(circle at 50% 12%, rgba(229, 193, 108, 0.14), transparent 52%),
-    linear-gradient(180deg, #fffdf9 0%, #faf3e8 55%, #f6ede0 100%);
+  background: radial-gradient(circle at 50% 12%, rgba(229, 193, 108, 0.14), transparent 52%), linear-gradient(180deg, #fffdf9 0%, #faf3e8 55%, #f6ede0 100%);
   border: 2px solid #c7a252;
   border-radius: 210px 210px 26px 26px;
-  box-shadow:
-    inset 0 0 0 5px #faf6ef,
-    inset 0 0 0 6.5px rgba(199, 162, 82, 0.48),
-    0 16px 36px rgba(44, 36, 27, 0.1);
 }
 
 .meru-crest-svg {
@@ -1661,7 +1568,6 @@ body.locked {
   text-align: center;
 }
 
-/* Bingkai Oval Ganda (Garis Putih Dalam + Emas Luar) */
 .oval-portrait-frame {
   position: relative;
   width: 248px;
@@ -1682,26 +1588,31 @@ body.locked {
   padding: 4px;
   background: #ffffff;
   border: 2px solid #c5a04d;
-  box-shadow:
-    inset 0 0 0 1px rgba(197, 160, 77, 0.25),
-    0 10px 24px rgba(44, 36, 27, 0.14);
 }
 
-.oval-photo-inner img {
-  width: 100%;
-  height: 100%;
+.portrait-slideshow {
+  position: relative;
+}
+
+.portrait-slide {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
   border-radius: 50%;
   object-fit: cover;
   object-position: center 14%;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
 }
 
-.arch-person:hover .oval-photo-inner img {
-  transform: scale(1.05);
+.portrait-slide.active {
+  opacity: 1;
+  z-index: 1;
 }
 
-/* Bunga-1 di Bawah, Bunga-2 di Atas (Ditukar Kiri-Kanan antara Yongki & Mega) */
 .floral-slot {
   position: absolute;
   width: 114px;
@@ -1713,7 +1624,6 @@ body.locked {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 4px 10px rgba(34, 21, 12, 0.24));
   animation: floralSway 6.5s ease-in-out infinite;
 }
 
@@ -1741,11 +1651,6 @@ body.locked {
   bottom: 35px;
   left: -30px;
   transform: scaleX(-1);
-}
-
-.floral-top-left img,
-.floral-bottom-left img {
-  animation-delay: -2.2s;
 }
 
 @keyframes floralSway {
@@ -1787,7 +1692,7 @@ body.locked {
   margin: 0.25rem 0;
 }
 
-/* ==================== FOOTER PENUTUP: SLIDESHOW & TERIMA KASIH ==================== */
+/* ==================== FOOTER ==================== */
 .thanks-arch-card {
   max-width: 410px;
   margin: 0 auto;
@@ -1795,9 +1700,6 @@ body.locked {
   background: linear-gradient(180deg, #fffdf9 0%, #f8f0e3 100%);
   border: 2px solid #c7a252;
   border-radius: 26px;
-  box-shadow:
-    inset 0 0 0 4px #faf6ef,
-    0 16px 36px rgba(44, 36, 27, 0.12);
 }
 
 .thanks-slideshow {
@@ -1831,10 +1733,7 @@ body.locked {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(180deg,
-      rgba(255, 253, 249, 0) 48%,
-      rgba(255, 253, 249, 0.72) 82%,
-      #fffdf9 100%);
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0) 48%, rgba(255, 253, 249, 0.72) 82%, #fffdf9 100%);
 }
 
 .thanks-body {
@@ -1890,7 +1789,7 @@ body.locked {
   margin-top: 0.2rem;
 }
 
-/* ==================== HIASAN UKIRAN SUDUT BAWAH KIRI & KANAN ==================== */
+/* ==================== UKIRAN SUDUT ==================== */
 .cover-corner-ornament {
   position: absolute;
   bottom: 0;

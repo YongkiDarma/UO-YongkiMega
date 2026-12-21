@@ -12,7 +12,7 @@
   <meta property="og:title" content="Pawiwahan | Yongki &amp; Mega" />
   <meta property="og:description"
     content="Jumat, 08 Januari 2027 • Taman Ayu Sari, Badung, Bali. Mohon doa restu Bapak/Ibu/Saudara/i." />
-  <meta property="og:image" content="https://DOMAIN-KAMU.pages.dev/assets/prewed-1.jpg" />
+  <meta property="og:image" content="https://DOMAIN-KAMU.pages.dev/assets/prewed-2.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -119,7 +119,6 @@
       </div>
 
       <!-- ==================== KONTEN UTAMA ==================== -->
-      <!-- ==================== KONTEN UTAMA ==================== -->
       <main id="mainContent" class="main-hidden">
         <!-- Section 1 (Ganjil - Solid): Slideshow & Bait Sloka Rgveda X.85.42 -->
         <section class="section verse-section sec-bg-verse is-odd replay-section" id="verseSection">
@@ -195,10 +194,13 @@
 
               <div class="arch-couple-list">
                 <article class="arch-person reveal">
-                  <!-- Mempelai Pria: Yongki -->
                   <div class="oval-portrait-frame groom-frame">
-                    <div class="oval-photo-inner">
-                      <img src="assets/groom.jpg" alt="Foto Mempelai Pria - Yongki Darma Saputra" loading="lazy" />
+                    <div class="oval-photo-inner portrait-slideshow" id="groomSlideshow"
+                      aria-label="Foto Mempelai Pria">
+                      <img src="assets/groom-1.jpg" alt="Yongki Darma Saputra - Busana Jas"
+                        class="portrait-slide active" loading="lazy" decoding="async" />
+                      <img src="assets/groom-2.jpg" alt="Yongki Darma Saputra - Busana Adat Bali" class="portrait-slide"
+                        loading="lazy" decoding="async" />
                     </div>
 
                     <div class="floral-slot floral-top-left">
@@ -221,10 +223,13 @@
                 <div class="arch-ampersand reveal">&amp;</div>
 
                 <article class="arch-person reveal">
-                  <!-- Mempelai Wanita: Mega -->
                   <div class="oval-portrait-frame bride-frame">
-                    <div class="oval-photo-inner">
-                      <img src="assets/bride.jpg" alt="Foto Mempelai Wanita - Ni Kadek Mega Suwitri" loading="lazy" />
+                    <div class="oval-photo-inner portrait-slideshow" id="brideSlideshow"
+                      aria-label="Foto Mempelai Wanita">
+                      <img src="assets/bride-1.jpg" alt="Ni Kadek Mega Suwitri - Busana Jas"
+                        class="portrait-slide active" loading="lazy" decoding="async" />
+                      <img src="assets/bride-2.jpg" alt="Ni Kadek Mega Suwitri - Busana Adat Bali"
+                        class="portrait-slide" loading="lazy" decoding="async" />
                     </div>
 
                     <div class="floral-slot floral-top-right">
@@ -249,32 +254,10 @@
         </section>
 
         <!-- Section 3 (Ganjil - Solid): Rangkaian Acara -->
-        <section class="section event-section sec-bg-event is-odd replay-section" id="eventSection">
+        <section class="section event-section sec-bg-event is-odd replay-section in-focus" id="eventSection">
           <div class="container">
-            <div class="event-card reveal">
-              <p class="section-tag">Rangkaian Acara</p>
-              <h2>Resepsi Pawiwahan</h2>
-              <div class="divider-bali"><span>✦</span></div>
-
-              <p class="event-date">Jumat, 08 Januari 2027</p>
-              <p class="event-time">Pukul 16.00 WITA – Selesai</p>
-              <p class="event-place">
-                <strong>Taman Ayu Sari</strong><br />
-                Gulingan, Mengwi, Badung, Bali
-              </p>
-
-              <div class="countdown" id="countdown" data-target="2027-01-08T16:00:00+08:00">
-                <div class="time-box"><span id="days">00</span><small>Hari</small></div>
-                <div class="time-box"><span id="hours">00</span><small>Jam</small></div>
-                <div class="time-box"><span id="minutes">00</span><small>Menit</small></div>
-                <div class="time-box"><span id="seconds">00</span><small>Detik</small></div>
-              </div>
-
-              <a href="https://maps.google.com/?q=-8.538210031880988,115.1739136631368" target="_blank"
-                rel="noopener noreferrer" class="btn-outline">
-                Buka Google Maps
-              </a>
-            </div>
+            <p class="section-tag">Rangkaian Acara</p>
+            <div id="acaraList" class="acara-grid"></div>
           </div>
         </section>
 
@@ -317,15 +300,7 @@
               </div>
             </div>
 
-            <div id="wishesList" class="wishes-list">
-              <div class="wish-item">
-                <div class="wish-header">
-                  <strong>Bli Hendra</strong>
-                  <span class="badge">Hadir</span>
-                </div>
-                <p>Rahajeng nyanggra hidup baru Yongki &amp; Mega, langgeng riwekasan.</p>
-              </div>
-            </div>
+            <div id="wishesList" class="wishes-list"></div>
           </div>
         </section>
 
@@ -367,7 +342,7 @@
           </div>
         </section>
 
-        <!-- Section 6 (Genap - Video Terlihat): Momen Bahagia / Galeri -->
+        <!-- Section 6 (Genap - Video Terlihat): Momen Bahagia / Viewer 10 Foto -->
         <section class="section gallery-section sec-bg-gallery is-even replay-section" id="gallerySection">
           <div class="container">
             <div class="reveal">
@@ -378,14 +353,15 @@
 
             <div class="moments-viewer reveal" id="momentsViewer">
               <div class="moments-main-stage">
-                <img id="momentsMainImg" src="assets/moments/foto-1.jpg" alt="Momen Bahagia Yongki & Mega #1" />
+                <img id="momentsMainImg" src="assets/moments/foto-1.jpg" alt="Momen Bahagia Yongki & Mega #1"
+                  loading="eager" decoding="async" />
 
                 <button type="button" id="momentsExpandBtn" class="moments-expand-btn" aria-label="Perbesar Foto"
                   title="Lihat Layar Penuh">
                   ⛶
                 </button>
 
-                <span class="moments-counter" id="momentsCounter">1 / 30</span>
+                <span class="moments-counter" id="momentsCounter">1 / 10</span>
 
                 <button type="button" id="momentsToggleStripBtn" class="moments-toggle-strip-btn" aria-expanded="true"
                   aria-controls="momentsThumbsStrip" aria-label="Sembunyikan atau Tampilkan Thumbnail"
