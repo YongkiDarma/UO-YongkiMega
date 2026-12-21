@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       id: "pernikahan-adat-cinta",
-      title: "Pernikahan Adat Cinta",
+      title: "Pernikahan Adat Cina",
       dateLabel: "Selasa, 05 Januari 2027",
       timeLabel: "Mulai Pukul 07.00 WITA – Selesai",
       placeLabel: "Kediaman Mempelai Pria · Gulingan, Mengwi, Badung, Bali",
