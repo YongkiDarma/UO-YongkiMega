@@ -1,12 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Nama tamu dari URL (?to=Nama+Tamu)
+  // 1. Nama tamu dari URL (?kode=yk-01 atau fallback ?to=Nama+Tamu)
   const params = new URLSearchParams(window.location.search);
-  const guestParam = params.get("to");
+  const kodeParam = (params.get("kode") || "").trim();
+  const guestParam = (params.get("to") || "").trim();
+  const guestNameEl = document.getElementById("guestName");
+  const senderNameEl = document.getElementById("senderName");
+
   if (guestParam) {
-    const guestNameEl = document.getElementById("guestName");
-    const senderNameEl = document.getElementById("senderName");
     if (guestNameEl) guestNameEl.textContent = guestParam;
-    if (senderNameEl) senderNameEl.value = guestParam;
+    if (senderNameEl && !senderNameEl.value) senderNameEl.value = guestParam;
   }
 
   // 2. Musik Latar
@@ -104,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 5. Rangkaian Acara (4 Acara + Countdown + Maps + .ics)
+  // 5. Rangkaian Acara (4 Acara + Countdown + Maps + Google Calendar & ICS)
   const RANGKAIAN_ACARA = [
     {
       id: "ngidih-adat",
@@ -156,21 +158,51 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   ];
 
-  function toIcsUtc(isoString) {
-    return new Date(isoString).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  function toLocalCalStamp(isoString) {
+    const d = new Date(isoString);
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Makassar",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).formatToParts(d);
+    const get = (t) => parts.find((p) => p.type === t)?.value || "00";
+    return `${get("year")}${get("month")}${get("day")}T${get("hour")}${get("minute")}${get("second")}`;
+  }
+
+  function buildGoogleCalendarUrl(acara) {
+    const mapsUrl = `https://maps.google.com/?q=${acara.lat},${acara.lng}`;
+    const start = toLocalCalStamp(acara.startIso);
+    const end = toLocalCalStamp(acara.endIso);
+    const query = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `${acara.title} - Yongki & Mega`,
+      dates: `${start}/${end}`,
+      ctz: "Asia/Makassar",
+      location: `${acara.placeLabel} (${acara.lat}, ${acara.lng})`,
+      details: `${acara.note}\nLokasi: ${mapsUrl}`,
+    });
+    return `https://calendar.google.com/calendar/render?${query.toString()}`;
   }
 
   function downloadCalendarIcs(acara) {
     const mapsUrl = `https://maps.google.com/?q=${acara.lat},${acara.lng}`;
+    const start = toLocalCalStamp(acara.startIso);
+    const end = toLocalCalStamp(acara.endIso);
+    const stamp = toLocalCalStamp(new Date().toISOString());
     const icsContent = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//Pawiwahan Yongki & Mega//ID",
       "BEGIN:VEVENT",
       `UID:${acara.id}-2027@pawiwahan-yongkimega`,
-      `DTSTAMP:${toIcsUtc(new Date().toISOString())}`,
-      `DTSTART:${toIcsUtc(acara.startIso)}`,
-      `DTEND:${toIcsUtc(acara.endIso)}`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;TZID=Asia/Makassar:${start}`,
+      `DTEND;TZID=Asia/Makassar:${end}`,
       `SUMMARY:${acara.title} - Yongki & Mega`,
       `LOCATION:${acara.placeLabel} (${acara.lat}, ${acara.lng})`,
       `DESCRIPTION:${acara.note} Maps: ${mapsUrl}`,
@@ -186,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   function renderRangkaianAcara() {
@@ -195,6 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     container.innerHTML = RANGKAIAN_ACARA.map((acara) => {
       const mapsUrl = `https://maps.google.com/?q=${acara.lat},${acara.lng}`;
+      const gcalUrl = buildGoogleCalendarUrl(acara);
       return `
         <article class="acara-card" data-acara-id="${acara.id}">
           <h3>${escapeHTML(acara.title)}</h3>
@@ -214,13 +247,39 @@ document.addEventListener("DOMContentLoaded", () => {
             <a class="btn-acara" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
               Buka Google Maps
             </a>
-            <button type="button" class="btn-acara primary" data-ics-id="${acara.id}">
-              Simpan ke Kalender
-            </button>
+            <div class="acara-calendar-wrap">
+              <button type="button" class="btn-acara primary" data-cal-toggle="${acara.id}" aria-expanded="false">
+                Simpan ke Kalender
+              </button>
+              <div class="calendar-menu" id="cal-menu-${acara.id}">
+                <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer">Google Calendar (Android / Web)</a>
+                <button type="button" data-ics-id="${acara.id}">Apple / File Kalender (.ics)</button>
+              </div>
+            </div>
           </div>
         </article>
       `;
     }).join("");
+
+    container.querySelectorAll("[data-cal-toggle]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.calToggle;
+        const menu = document.getElementById(`cal-menu-${id}`);
+        const isOpen = menu?.classList.contains("open");
+        container.querySelectorAll(".calendar-menu.open").forEach((m) => m.classList.remove("open"));
+        container.querySelectorAll("[data-cal-toggle]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+        if (menu && !isOpen) {
+          menu.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    document.addEventListener("click", () => {
+      container.querySelectorAll(".calendar-menu.open").forEach((m) => m.classList.remove("open"));
+      container.querySelectorAll("[data-cal-toggle]").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    });
 
     container.querySelectorAll("[data-ics-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -265,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
   startPortraitSlideshow("groomSlideshow", 5000);
   startPortraitSlideshow("brideSlideshow", 5000);
 
-  // 6. RSVP & Ucapan (Hanya dari Spreadsheet)
+  // 6. RSVP & Ucapan (Hanya dari Spreadsheet + Validasi ?kode=)
   const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzrQcDb_x8vTT5dxU_j3NeCrYE0RywsSiG70DbhWCByNyI-9UhogRvE0PrjrVjHNfb06w/exec";
   const rsvpForm = document.getElementById("rsvpForm");
   const wishesList = document.getElementById("wishesList");
@@ -319,8 +378,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const res = await fetch(GAS_ENDPOINT, { cache: "no-store" });
+      const url = kodeParam
+        ? `${GAS_ENDPOINT}?kode=${encodeURIComponent(kodeParam)}`
+        : GAS_ENDPOINT;
+      const res = await fetch(url, { cache: "no-store" });
       const result = await res.json();
+
+      if (result.status === "ok" && result.tamu?.nama) {
+        if (guestNameEl) guestNameEl.textContent = result.tamu.nama;
+        if (senderNameEl && !senderNameEl.value) senderNameEl.value = result.tamu.nama;
+      }
 
       if (result.status === "ok" && result.summary) {
         localSummary.hadir = Number(result.summary.hadir) || 0;
@@ -356,7 +423,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const message = document.getElementById("wishMessage")?.value.trim() || "";
       if (!name || !attendance || !message) return;
 
-      const payload = { name, attendance, message, timestamp: new Date().toISOString() };
+      const payload = {
+        kodeTamu: kodeParam,
+        name,
+        attendance,
+        message,
+        timestamp: new Date().toISOString(),
+      };
       renderWishItem(payload, true);
       applyAttendanceToLocalSummary(attendance);
 
@@ -394,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Galeri Our Moments — 10 Foto (Ringan, Tanpa Probe, Strip Thumbnail + Lightbox)
+  // 8. Galeri Our Moments — 10 Foto
   const MOMENTS_LIST = Array.from({ length: 10 }, (_, idx) => ({
     src: `assets/moments/foto-${idx + 1}.jpg`,
     caption: `Momen Bahagia Yongki & Mega #${idx + 1}`,
