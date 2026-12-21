@@ -388,9 +388,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const emptyEl = wishesList.querySelector(".wishes-empty");
     if (emptyEl) emptyEl.remove();
 
+    const safeName = String(name || "").trim() || "Tamu Undangan";
+    const safeAttendance = String(attendance || "").trim() || "Hadir";
+    const safeMessage = String(message || "").trim();
+
     const item = document.createElement("div");
     item.className = "wish-item";
-    item.innerHTML = `<div class="wish-header"><strong>${escapeHTML(name)}</strong><span class="badge">${escapeHTML(attendance)}</span></div><p>${escapeHTML(message)}</p>`;
+    item.innerHTML = `<div class="wish-header"><strong>${escapeHTML(safeName)}</strong><span class="badge">${escapeHTML(safeAttendance)}</span></div><p>${escapeHTML(safeMessage)}</p>`;
     if (prepend) wishesList.prepend(item);
     else wishesList.appendChild(item);
   }
@@ -411,9 +415,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const res = await fetch(url, { cache: "no-store" });
       const result = await res.json();
 
-      if (result.status === "ok" && result.tamu?.nama) {
-        if (guestNameEl) guestNameEl.textContent = result.tamu.nama;
-        applyGuestInputLock(result.tamu.nama);
+      const resolvedName =
+        result.status === "ok" && result.tamu?.nama
+          ? String(result.tamu.nama).trim()
+          : guestParam;
+
+      if (resolvedName) {
+        if (guestNameEl) guestNameEl.textContent = resolvedName;
+        applyGuestInputLock(resolvedName);
       } else if (kodeParam) {
         applyGuestInputLock("");
       }
