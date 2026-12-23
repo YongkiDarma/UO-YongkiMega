@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const guestNameEl = document.getElementById("guestName");
   const senderNameEl = document.getElementById("senderName");
   const rsvpForm = document.getElementById("rsvpForm");
+  const openTriggerBtn = document.getElementById("startAnimationBtn");
+
+  function revealOpenButton() {
+    if (openTriggerBtn) openTriggerBtn.classList.add("is-visible");
+  }
 
   let resolvedGuestName = guestParam;
 
@@ -37,6 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (guestParam) {
     if (guestNameEl) guestNameEl.textContent = guestParam;
     if (senderNameEl && !senderNameEl.value) senderNameEl.value = guestParam;
+    revealOpenButton();
   }
 
   // 2. Musik Latar
@@ -405,6 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!GAS_ENDPOINT || GAS_ENDPOINT.includes("TEMPEL_")) {
       renderEmptyWishes();
+      revealOpenButton();
       return;
     }
 
@@ -423,8 +430,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (resolvedName) {
         if (guestNameEl) guestNameEl.textContent = resolvedName;
         applyGuestInputLock(resolvedName);
+        revealOpenButton();
       } else if (kodeParam) {
         applyGuestInputLock("");
+        revealOpenButton();
+      } else {
+        revealOpenButton();
       }
 
       if (result.status === "ok" && result.summary) {
@@ -448,6 +459,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       console.error("Gagal memuat ucapan:", err);
       renderEmptyWishes("Gagal memuat ucapan dari spreadsheet.");
+      revealOpenButton();
     }
   }
 
@@ -702,7 +714,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const preloader = document.getElementById("preloader");
   const coverCardWrap = document.getElementById("coverCardWrap");
   const mainContent = document.getElementById("mainContent");
-  const openTriggerBtn = document.getElementById("startAnimationBtn");
   const introVideo = document.getElementById("introVideo");
   const heroOverlayText = document.getElementById("heroOverlayText");
   let isOpening = false;

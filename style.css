@@ -1877,3 +1877,20 @@ body.locked {
   right: 0;
   object-position: right bottom;
 }
+
+/* Sembunyikan tombol Buka Undangan sebelum nama tamu muncul */
+#startAnimationBtn {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+/* Munculkan tombol saat nama tamu sudah siap */
+#startAnimationBtn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
