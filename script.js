@@ -1,4 +1,74 @@
 document.addEventListener("DOMContentLoaded", () => {
+
+  // ==================== ASSET PRELOADER (0% - 100%) ====================
+  const assetLoader = document.getElementById("assetLoader");
+  const assetLoaderFill = document.getElementById("assetLoaderFill");
+  const assetLoaderText = document.getElementById("assetLoaderText");
+
+  function runAssetPreloader() {
+    if (!assetLoader) return;
+
+    // Daftar aset gambar penting yang wajib selesai diunduh sebelum halaman tampil
+    const criticalAssets = [
+      "assets/left-bg.png",
+      "assets/right-bg.jpg",
+      "assets/bg-ukiran-bali.jpg",
+      "assets/ukiran-bawah-kiri.png",
+      "assets/ukiran-bawah-kanan.png",
+      "assets/groom-1.jpg",
+      "assets/groom-2.jpg",
+      "assets/bride-1.jpg",
+      "assets/bride-2.jpg",
+      "assets/slideshow/slide-1.jpg",
+      "assets/slideshow/slide-2.jpg",
+      "assets/slideshow/slide-3.jpg",
+      "assets/slideshow/slide-4.jpg",
+      "assets/slideshow/slide-5.jpg",
+      "assets/prewed-1.jpg",
+      "assets/prewed-2.jpg",
+      "assets/prewed-3.jpg",
+      "assets/prewed-4.jpg",
+      "assets/bingkai-bunga/bunga-1.png",
+      "assets/bingkai-bunga/bunga-2.png",
+      "assets/BCA-logo.webp",
+      ...Array.from({ length: 10 }, (_, i) => `assets/moments/foto-${i + 1}.jpg`),
+    ];
+
+    let loadedCount = 0;
+    let isClosed = false;
+    const total = criticalAssets.length;
+
+    const finishLoading = () => {
+      if (isClosed) return;
+      isClosed = true;
+      if (assetLoaderFill) assetLoaderFill.style.width = "100%";
+      if (assetLoaderText) assetLoaderText.textContent = "Siap dibuka • 100%";
+      setTimeout(() => {
+        assetLoader.classList.add("is-done");
+      }, 300);
+    };
+
+    const updateProgress = () => {
+      loadedCount += 1;
+      const pct = Math.min(100, Math.round((loadedCount / total) * 100));
+      if (assetLoaderFill) assetLoaderFill.style.width = `${pct}%`;
+      if (assetLoaderText) assetLoaderText.textContent = `Memuat undangan... ${pct}%`;
+      if (loadedCount >= total) finishLoading();
+    };
+
+    criticalAssets.forEach((src) => {
+      const img = new Image();
+      img.onload = updateProgress;
+      img.onerror = updateProgress; // Tetap lanjut jika ada 1 file yang gagal/tidak ketemu
+      img.src = src;
+    });
+
+    // Pengaman maksimal 12 detik agar pengunjung di sinyal lambat tidak terjebak selamanya
+    setTimeout(finishLoading, 12000);
+  }
+
+  runAssetPreloader();
+
   // 1. Nama tamu dari URL (?kode=yk-01 atau fallback ?to=Nama+Tamu)
   const params = new URLSearchParams(window.location.search);
   const kodeParam = (params.get("kode") || "").trim();
